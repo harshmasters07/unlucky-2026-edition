@@ -23,31 +23,10 @@ public class Shop {
         for (int rarity = 0; rarity < rm.shopItems.size; rarity++) {
             for (int i = 0; i < rm.shopItems.get(rarity).size; i++) {
                 ShopItem item = rm.shopItems.get(rarity).get(i);
-                ShopItem shopItem;
-                // potions
-                if (item.type == 0) {
-                    shopItem = new ShopItem(rm, item.name, item.desc, item.rarity,
-                        item.imgIndex, item.minLevel, item.hp, item.exp, item.sell, item.price);
-                    items.get(0).add(shopItem);
-                }
-                // equip
-                else if (item.type >= 2 && item.type <= 6) {
-                    shopItem = new ShopItem(rm, item.name, item.desc, item.type, item.rarity, item.imgIndex,
-                        item.minLevel, item.mhp, item.dmg, item.acc, item.sell, item.price);
-                    items.get(1).add(shopItem);
-                }
-                // accs
-                else if (item.type >= 7 && item.type <= 9) {
-                    shopItem = new ShopItem(rm, item.name, item.desc, item.type, item.rarity, item.imgIndex,
-                        item.minLevel, item.mhp, item.dmg, item.acc, item.sell, item.price);
-                    items.get(2).add(shopItem);
-                }
-                // enchant scrolls
-                else if (item.type == 10) {
-                    shopItem = new ShopItem(rm, item.name, item.desc, item.rarity, item.imgIndex, item.minLevel,
-                        item.eChance, item.sell, item.price);
-                    items.get(0).add(shopItem);
-                }
+                int tab = 0;
+                if (item.type >= 2 && item.type <= 6) tab = 1;
+                else if (item.type >= 7 && item.type <= 9) tab = 2;
+                items.get(tab).add(item.copy(rm));
             }
         }
     }

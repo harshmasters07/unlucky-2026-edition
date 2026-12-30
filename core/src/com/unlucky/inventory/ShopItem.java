@@ -75,4 +75,19 @@ public class ShopItem extends Item {
         actor = new Image(rm.shopitems[9][imgIndex]);
     }
 
+    /**
+     * Returns a new item like this one, for a place in the shop or in the player's inventory
+     *
+     * @param rm
+     * @return
+     */
+    public ShopItem copy(ResourceManager rm) {
+        // potions
+        if (type == 0) return new ShopItem(rm, name, desc, rarity, imgIndex, minLevel, hp, exp, sell, price);
+        // enchant scrolls
+        if (type == 10) return new ShopItem(rm, name, desc, rarity, imgIndex, minLevel, eChance, sell, price);
+        // equips
+        return new ShopItem(rm, name, desc, type, rarity, imgIndex, minLevel, mhp, dmg, acc, sell, price);
+    }
+
 }

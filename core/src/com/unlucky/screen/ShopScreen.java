@@ -442,16 +442,7 @@ public class ShopScreen extends MenuExtensionScreen {
                     if (!game.player.settings.muteSfx) rm.buttonclick2.play(game.player.settings.sfxVolume);
                     if (object.equals("yes")) {
                         player.addGold(-currentShopItem.price);
-                        // a copy of the shop item
-                        ShopItem item;
-                        if (currentShopItem.type == 0) {
-                            item = new ShopItem(rm, currentShopItem.name, currentShopItem.desc, currentShopItem.rarity,
-                                currentShopItem.imgIndex, currentShopItem.minLevel, currentShopItem.hp, currentShopItem.exp, currentShopItem.sell, currentShopItem.price);
-                        }
-                        else {
-                            item = new ShopItem(rm, currentShopItem.name, currentShopItem.desc, currentShopItem.type, currentShopItem.rarity,
-                                currentShopItem.imgIndex, currentShopItem.minLevel, currentShopItem.mhp, currentShopItem.dmg, currentShopItem.acc, currentShopItem.sell, currentShopItem.price);
-                        }
+                        ShopItem item = currentShopItem.copy(rm);
                         player.inventory.addItem(item);
                         stage.addActor(item.actor);
                         item.actor.setZIndex(item.index + 1);

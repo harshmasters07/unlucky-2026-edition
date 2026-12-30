@@ -576,6 +576,8 @@ public class ResourceManager {
         menuTheme.setVolume(volume);
         slimeForestTheme.setVolume(volume);
         spookyGraveyardTheme.setVolume(volume);
+        frostyCaveTheme.setVolume(volume);
+        battleTheme.setVolume(volume);
     }
 
     public void dispose() {

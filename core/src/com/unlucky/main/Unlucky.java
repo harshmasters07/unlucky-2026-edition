@@ -67,6 +67,7 @@ public class Unlucky extends Game {
 
     // debugging
     public Label fps;
+    private GLProfiler profiler;
 
 	public void create() {
         batch = new SpriteBatch();
@@ -111,7 +112,8 @@ public class Unlucky extends Game {
         menuBackground[2].setVector(60, 0);
 
         // profiler
-        GLProfiler.enable();
+        profiler = new GLProfiler(Gdx.graphics);
+        profiler.enable();
 
         this.setScreen(menuScreen);
 	}
@@ -137,7 +139,7 @@ public class Unlucky extends Game {
         victoryScreen.dispose();
         settingsScreen.dispose();
 
-        GLProfiler.disable();
+        profiler.disable();
 	}
 
     /**
@@ -145,12 +147,12 @@ public class Unlucky extends Game {
      */
 	public void profile(String source) {
         System.out.println("Profiling " + source + "..." + "\n" +
-            "  Drawcalls: " + GLProfiler.drawCalls +
-            ", Calls: " + GLProfiler.calls +
-            ", TextureBindings: " + GLProfiler.textureBindings +
-            ", ShaderSwitches:  " + GLProfiler.shaderSwitches +
-            " vertexCount: " + GLProfiler.vertexCount.value);
-        GLProfiler.reset();
+            "  Drawcalls: " + profiler.getDrawCalls() +
+            ", Calls: " + profiler.getCalls() +
+            ", TextureBindings: " + profiler.getTextureBindings() +
+            ", ShaderSwitches:  " + profiler.getShaderSwitches() +
+            " vertexCount: " + profiler.getVertexCount().value);
+        profiler.reset();
     }
 
 }

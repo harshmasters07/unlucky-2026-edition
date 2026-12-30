@@ -1,1 +1,5 @@
-include 'desktop', 'android', 'core'
+rootProject.name = 'Unlucky'
+
+// android/ still targets the 2017 Android plugin and is not part of this build.
+// The desktop game shares its assets folder.
+include 'core', 'desktop'

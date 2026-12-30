@@ -15,14 +15,20 @@ The untouched original is on the `master` branch, and its README is in [docs/ORI
 
 ## What is new
 
-**It builds again.** The repo had no Gradle wrapper and relied on 2017 plugin versions. It now uses Gradle 9, Java 17 and libGDX 1.14.
+**It builds again.** The repo's Gradle wrapper was missing its files, and the build relied on 2017 plugin versions. It now uses Gradle 9, Java 17 and libGDX 1.14.
 
-**It has tests.** There were none. The suite loads the real game data through the game's own loaders, without opening a window, and rolls hundreds of seeded move sets.
+**It has tests.** There were none, and now there are 70. They start the real game without opening a window, buy every item in the shop, save and restart, and check that all 38 levels can be finished.
 
-**Two gameplay bugs are fixed**, both found while writing those tests:
+**Six bugs are fixed**, each with a test that failed before the fix:
 
-- *Healing was too weak.* An integer division dropped part of every heal, 15% at the starting 75 HP.
+- *The last level could not be finished.* Frosty Cave 13 had no exit. There is now one behind the ice golem, and the golem guards it like the other two bosses do.
+- *Enchanted items lost their progress.* After a restart, a "+3" item kept its stats but lost its "+3", its count towards the next rarity and any scroll bonus. Items you were wearing could be enchanted for 0 gold. This is [issue #23](https://github.com/mingli1/Unlucky/issues/23) of the original.
+- *Enchant scrolls from the shop did nothing.* They cost up to 700,000 gold and gave +0%.
+- *Music settings missed two themes.* Frosty Cave played at full volume even when muted, and battle music ignored the volume slider.
+- *Healing was too weak.* An integer division dropped part of most heals, 15% at the starting 75 HP.
 - *Item drops vanished.* Rarer items only exist from level 4 or 10 upwards, and a roll for one below that gave nothing. Elite enemies at levels 1 to 3 could never drop an item.
+
+The last two also shift the balance a little: heals are stronger, for enemies too, and low levels drop more items. Damage already stored in an old save, such as a cost of 0 gold, is not repaired.
 
 ## Play it
 
@@ -42,7 +48,7 @@ You need Java 17 or newer.
 ## Limits
 
 - The Android app has not been migrated. Its code is still in `android/`, but it is not part of the build.
-- Battles and menus are tied closely to the user interface, so the tests cover the rules underneath them, not the screens.
+- Battles are tied closely to their screens, so the tests cover the rules underneath them, not a whole fight.
 
 ## License
 

@@ -483,16 +483,18 @@ public class ResourceManager {
      * @return
      */
     public Item getItem(int rarity, int level) {
-        // items sorted by level range and rarity
-        Array<Item> levelItems = new Array<Item>();
-        for (Item item : items.get(rarity)) {
-            if (level >= item.minLevel && level <= item.maxLevel) {
-                levelItems.add(item);
+        // Low levels have no items of the higher rarities, so step down to the
+        // best rarity that has one instead of losing the drop.
+        for (int r = rarity; r >= 0; r--) {
+            Array<Item> levelItems = new Array<Item>();
+            for (Item item : items.get(r)) {
+                if (level >= item.minLevel && level <= item.maxLevel) {
+                    levelItems.add(item);
+                }
             }
+            if (levelItems.size > 0) return getItemCopy(levelItems.random());
         }
-        if (levelItems.size == 0) return null;
-        Item selected = levelItems.get(MathUtils.random(levelItems.size - 1));
-        return getItemCopy(selected);
+        return null;
     }
 
     /**

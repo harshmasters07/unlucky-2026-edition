@@ -12,10 +12,14 @@ dependencies {
     testImplementation "com.badlogicgames.gdx:gdx-backend-headless:$gdxVersion"
     testImplementation 'org.mockito:mockito-core:5.25.0'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testRuntimeOnly "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-desktop"
+    testRuntimeOnly "com.badlogicgames.gdx:gdx-freetype-platform:$gdxVersion:natives-desktop"
 }
 
 tasks.named('test') {
     useJUnitPlatform()
     // The game reads its data files relative to the assets folder.
     workingDir = rootProject.file('android/assets')
+    // Without this, Gradle skips the tests when only a map or data file has changed.
+    inputs.dir(workingDir).withPathSensitivity(PathSensitivity.RELATIVE)
 }

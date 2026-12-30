@@ -124,8 +124,8 @@ public class Move {
      */
     public void setHeal(int hpSeed) {
         if (type != 3) return;
-        minHeal = (hpSeed / 16) * minHeal;
-        maxHeal = (hpSeed / 16) * maxHeal;
+        minHeal = (hpSeed / 16f) * minHeal;
+        maxHeal = (hpSeed / 16f) * maxHeal;
     }
 
 }

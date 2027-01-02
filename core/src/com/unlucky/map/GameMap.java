@@ -165,6 +165,8 @@ public class GameMap {
      * Applies the penalties to the player
      */
     public void setDeath() {
+        player.stats.numDeaths++;
+
         if (weather != WeatherType.NORMAL) {
             rm.lightrain.stop();
             rm.heavyrain.stop();

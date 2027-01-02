@@ -380,6 +380,7 @@ public class MoveUI extends BattleUI {
                             "You successfully ran from the battle!"
                     }, BattleEvent.PLAYER_TURN, BattleEvent.END_BATTLE);
                 } else {
+                    battle.setEnemyAccuracy();
                     uiHandler.battleEventHandler.startDialog(new String[]{
                             "You couldn't run from the battle!"
                     }, BattleEvent.PLAYER_TURN, BattleEvent.ENEMY_TURN);

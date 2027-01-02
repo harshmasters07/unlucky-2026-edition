@@ -99,7 +99,7 @@ public class Boss extends Enemy {
     public String getPassiveDescription() {
         switch (bossId) {
             // king slime
-            case 0: return "Slime Revival (Respawns after death with half health points up to 4 times).";
+            case 0: return "Slime Revival (Respawns after death with half health points up to 3 times).";
             // red reaper
             case 1: return "Phantom Presence (Causes the player's accuracy to be decreased by 40% for all attacks).";
             // ice golem

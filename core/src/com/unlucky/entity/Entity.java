@@ -151,6 +151,7 @@ public abstract class Entity {
             // damage breaks through the entire shield but does not damage hp bar
             else if (shield - damage == 0) {
                 shield = 0;
+                damage = 0;
             }
             // damage damages the shield
             else {

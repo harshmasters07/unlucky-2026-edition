@@ -130,7 +130,8 @@ public class LevelUpScreen extends UI {
 
     public void start() {
         reset();
-        statsNum[0] = player.getMaxExp();
+        // unlike the other stats, max exp has already gone up
+        statsNum[0] = player.getMaxExp() - player.getMaxExpIncrease();
         statsNum[1] = player.getAccuracy();
         statsNum[2] = player.getMaxDamage();
         statsNum[3] = player.getMinDamage();

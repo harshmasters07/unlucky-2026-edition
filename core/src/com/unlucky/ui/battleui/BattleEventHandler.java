@@ -340,8 +340,6 @@ public class BattleEventHandler extends BattleUI {
                             "% of your exp and gold and all the items obtained in this level as a penalty."
                 }, BattleEvent.PLAYER_TURN, BattleEvent.PLAYER_DEAD);
                 gameScreen.gameMap.setDeath();
-
-                player.stats.numDeaths++;
                 return true;
             }
         }

@@ -68,6 +68,18 @@ public class Battle {
         if (opponent.getLevel() <= 0) opponent.setLevel(1);
 
         opponent.setStats();
+        playerRed = enemyRed = -1;
+    }
+
+    /**
+     * Sets the enemy's accuracy for its next turn, lowered if the player used distract
+     */
+    public void setEnemyAccuracy() {
+        if (buffs[Util.DISTRACT]) {
+            opponent.statusEffects.addEffect(StatusEffect.DISTRACT);
+            opponent.setAccuracy(opponent.getAccuracy() - Util.P_DISTRACT);
+        }
+        else opponent.setAccuracy(MathUtils.random(Util.ENEMY_MIN_ACCURACY, Util.ENEMY_MAX_ACCURACY));
     }
 
     /**
@@ -79,12 +91,7 @@ public class Battle {
     public String[] handleMove(Move move) {
         String[] dialog = null;
 
-        // distract/enemy debuff
-        if (buffs[Util.DISTRACT]) {
-            opponent.statusEffects.addEffect(StatusEffect.DISTRACT);
-            opponent.setAccuracy(opponent.getAccuracy() - Util.P_DISTRACT);
-        }
-        else opponent.setAccuracy(MathUtils.random(Util.ENEMY_MIN_ACCURACY, Util.ENEMY_MAX_ACCURACY));
+        setEnemyAccuracy();
 
         // for red reaper boss's 30% acc debuff passive
         boolean redReaperDebuff = false;
@@ -113,7 +120,7 @@ public class Battle {
                 }
                 else {
                     player.useMove(move.type);
-                    damage = reduceDamage(damage);
+                    damage = reducePlayerDamage(damage);
                     cumulativeDamage += damage;
                     player.stats.damageDealt += damage;
                     player.stats.updateMax(player.stats.maxDamageSingleHit, damage);
@@ -152,7 +159,7 @@ public class Battle {
                     }
                     else {
                         player.useMove(move.type);
-                        damage = reduceDamage(damage);
+                        damage = reducePlayerDamage(damage);
                         cumulativeDamage += damage;
                         player.stats.damageDealt += damage;
                         player.stats.updateMax(player.stats.maxDamageSingleHit, damage);
@@ -179,7 +186,7 @@ public class Battle {
                     }
                     else {
                         player.useMove(move.type);
-                        damage = reduceDamage(damage);
+                        damage = reducePlayerDamage(damage);
                         cumulativeDamage += damage;
                         player.stats.damageDealt += damage;
                         player.stats.updateMax(player.stats.maxDamageSingleHit, damage);
@@ -323,7 +330,7 @@ public class Battle {
                 // accurate or wide
                 if (move.type < 2) {
                     int damage = MathUtils.random(Math.round(move.minDamage), Math.round(move.maxDamage));
-                    damage = reduceDamage(damage);
+                    damage = reduceEnemyDamage(damage);
                     player.stats.damageTaken += damage;
                     player.hit(damage);
                     dialog = new String[]{
@@ -349,7 +356,7 @@ public class Battle {
                     int damage = Math.round(move.minDamage);
                     if (Util.isSuccess(move.crit)) {
                         damage *= Util.CRIT_MULTIPLIER;
-                        damage = reduceDamage(damage);
+                        damage = reduceEnemyDamage(damage);
                         player.stats.damageTaken += damage;
                         player.hit(damage);
                         dialog = new String[]{
@@ -358,7 +365,7 @@ public class Battle {
                                 "It did " + damage + " damage to you."
                         };
                     } else {
-                        damage = reduceDamage(damage);
+                        damage = reduceEnemyDamage(damage);
                         player.stats.damageTaken += damage;
                         player.hit(damage);
                         dialog = new String[]{
@@ -392,22 +399,29 @@ public class Battle {
     }
 
     /**
-     * Reduces the damage of an entity by the heal damage reduction
+     * Reduces the damage of the player's attack if the enemy healed before it
      *
      * @param damage
      * @return
      */
-    public int reduceDamage(int damage) {
-        int dmg = damage;
-        if (playerRed != -1) {
-            dmg -= ((playerRed / 100f) * damage);
-            playerRed = -1;
-        }
-        else if (enemyRed != -1) {
-            dmg -= ((enemyRed / 100f) * damage);
-            enemyRed = -1;
-        }
-        return dmg;
+    private int reducePlayerDamage(int damage) {
+        if (enemyRed == -1) return damage;
+        int reduced = damage - (int) ((enemyRed / 100f) * damage);
+        enemyRed = -1;
+        return reduced;
+    }
+
+    /**
+     * Reduces the damage of the enemy's attack if the player healed before it
+     *
+     * @param damage
+     * @return
+     */
+    private int reduceEnemyDamage(int damage) {
+        if (playerRed == -1) return damage;
+        int reduced = damage - (int) ((playerRed / 100f) * damage);
+        playerRed = -1;
+        return reduced;
     }
 
     /**

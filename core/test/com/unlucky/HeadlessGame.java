@@ -30,13 +30,16 @@ public final class HeadlessGame {
     public static Unlucky start(Path saveFolder) {
         if (Gdx.app != null) Gdx.app.exit();
         new HeadlessApplication(new ApplicationAdapter() {});
-        Gdx.gl = Gdx.gl20 = graphicsCard();
+        GL20 card = graphicsCard();
+        Gdx.gl = Gdx.gl20 = card;
         Files files = spy(Gdx.files);
         doAnswer(call -> new FileHandle(saveFolder.resolve(call.<String>getArgument(0)).toFile()))
             .when(files).local(anyString());
         Gdx.files = files;
         Unlucky game = new Unlucky();
         game.create();
+        // The game's profiler asks the headless window for its graphics card, and it has none.
+        Gdx.gl = Gdx.gl20 = card;
         return game;
     }
 

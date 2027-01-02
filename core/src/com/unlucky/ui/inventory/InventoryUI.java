@@ -295,6 +295,7 @@ public class InventoryUI extends UI {
                     if (!item.equipped) player.inventory.removeItem(item.index);
                     else player.equips.removeEquip(item.type - 2);
                 }
+                else cancel();
             }
 
             @Override
@@ -366,6 +367,8 @@ public class InventoryUI extends UI {
                                 Item eq = player.inventory.getItem(hi);
                                 // dragging an enchant scroll onto an equip
                                 if (item.type == 10 && eq.type >= 2 && eq.type <= 9) {
+                                    // the scroll stays in its slot until the player says yes
+                                    player.inventory.addItemAtIndex(item, item.index);
                                     applyEnchantBonus(eq, item);
                                 }
                                 else {
@@ -591,9 +594,6 @@ public class InventoryUI extends UI {
                     player.inventory.removeItem(scroll.index);
                     if (inMenu) game.save.save();
                 }
-                else {
-                    player.inventory.addItemAtIndex(scroll, scroll.index);
-                }
             }
         }.show(stage).getTitleLabel().setAlignment(Align.center);
     }
@@ -657,8 +657,12 @@ public class InventoryUI extends UI {
         }
         // enchant failed
         else {
-            // 40% chance to destroy item
+            // 50% chance to destroy item
             if (Util.isSuccess(Util.DESTROY_ITEM_IF_FAIL)) {
+                currentItem.actor.remove();
+                player.inventory.removeItem(currentItem.index);
+                unselectItem();
+                game.save.save();
                 new Dialog("Fail!", rm.dialogSkin) {
                     {
                         Label l = new Label("Enchanting failed.\nThe item has been destroyed.", rm.dialogSkin);
@@ -673,14 +677,11 @@ public class InventoryUI extends UI {
                     @Override
                     protected void result(Object object) {
                         if (!game.player.settings.muteSfx) rm.buttonclick2.play(game.player.settings.sfxVolume);
-                        player.inventory.items[currentItem.index].actor.remove();
-                        player.inventory.removeItem(currentItem.index);
-                        unselectItem();
                     }
 
                 }.show(stage).getTitleLabel().setAlignment(Align.center);
-                game.save.save();
             } else {
+                game.save.save();
                 new Dialog("Fail!", rm.dialogSkin) {
                     {
                         Label l = new Label("Enchanting failed.\nThe item is intact.", rm.dialogSkin);
